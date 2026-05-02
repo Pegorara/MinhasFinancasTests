@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MinhasFinancas.Unit.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:MinhasFinancas.Unit.Tests.Domain.CategoriaTests">
+            <summary>
+            Testes unitários para a entidade Categoria.
+            Foco: regra de compatibilidade de tipo (PermiteTipo).
+            </summary>
+        </member>
+        <member name="T:MinhasFinancas.Unit.Tests.Domain.PessoaTests">
+            <summary>
+            Testes unitários para a entidade Pessoa.
+            Foco: cálculo de idade e regra de maioridade.
+            </summary>
+        </member>
+        <member name="T:MinhasFinancas.Unit.Tests.Domain.TransacaoTests">
+             <summary>
+             Testes unitários para a entidade Transacao.
+            
+             IMPORTANTE: As propriedades Pessoa e Categoria têm "internal set" e o assembly
+             MinhasFinancas.Domain só concede InternalsVisibleTo para Application e Infrastructure.
+             Por isso, os setters de Pessoa/Categoria NÃO são acessíveis a partir deste projeto
+             de testes — apenas campos públicos podem ser testados aqui.
+            
+             As regras de negócio dos setters (menor de idade, categoria incompatível) são
+             cobertas nos testes de integração via HTTP (TransacoesControllerTests).
+            
+             BUGS DOCUMENTADOS:
+             - BUG-001: O controller captura apenas ArgumentException, mas os setters lançam
+               InvalidOperationException. Isso faz as violações de regra retornarem HTTP 500
+               em vez de 400. Evidenciado em TransacoesControllerTests.
+             </summary>
+        </member>
+        <member name="T:MinhasFinancas.Unit.Tests.Services.PessoaServiceTests">
+            <summary>
+            Testes unitários para PessoaService.
+            Usa Moq para isolar dependências de repositório.
+            </summary>
+        </member>
+        <member name="T:MinhasFinancas.Unit.Tests.Services.TransacaoServiceTests">
+             <summary>
+             Testes unitários para TransacaoService.
+            
+             IMPORTANTE: As propriedades Pessoa e Categoria têm "internal set" com InternalsVisibleTo
+             apenas para Application e Infrastructure. Por isso, não podemos criar objetos Pessoa/Categoria
+             e passá-los via mock de forma que o service os use no inicializador da Transacao — isso
+             acontece dentro do Application e funciona lá. Aqui, testamos os caminhos que NÃO dependem
+             dos setters internos: validações de entidades inexistentes e o fluxo de erro por ArgumentException.
+            
+             As regras de negócio dos setters (menor de idade, categoria incompatível) são cobertas nos
+             testes de integração via HTTP (TransacoesControllerTests), onde o service roda de verdade.
+            
+             BUG DOCUMENTADO:
+             - BUG-002: TransacaoService não implementa UpdateAsync nem DeleteAsync.
+             </summary>
+        </member>
+    </members>
+</doc>

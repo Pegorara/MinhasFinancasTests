@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MinhasFinancas.Integration.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:MinhasFinancas.Integration.Tests.Controllers.CategoriasControllerTests">
+            <summary>
+            Testes de integração para /api/v1.0/categorias.
+            </summary>
+        </member>
+        <member name="T:MinhasFinancas.Integration.Tests.Controllers.PessoasControllerTests">
+            <summary>
+            Testes de integração para o endpoint /api/v1.0/pessoas.
+            Sobem a API completa com banco InMemory.
+            </summary>
+        </member>
+        <member name="T:MinhasFinancas.Integration.Tests.Controllers.TransacoesControllerTests">
+             <summary>
+             Testes de integração para /api/v1.0/transacoes.
+             Valida as regras de negócio através da API HTTP completa.
+            
+             BUGS DOCUMENTADOS:
+             - BUG-001: Regras de negócio (menor de idade / categoria incompatível)
+               lançam InvalidOperationException, que o controller NÃO captura.
+               O ExceptionMiddleware retorna 500 em vez de 400.
+             - BUG-004: Exclusão em cascata de transações ao deletar pessoa
+               não está configurada explicitamente no DbContext (sem OnDelete(Cascade)).
+               Com SQLite o comportamento padrão pode funcionar, mas não é garantido.
+             </summary>
+        </member>
+    </members>
+</doc>
